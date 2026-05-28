@@ -228,9 +228,7 @@ function App() {
 
   return (
     <div className={styles.container}>
-      {/* Left Panel - Poker Timer */}
-      <div className={styles.leftPanel}>
-        <div className={styles.app}>
+      <div className={styles.app}>
           <header className={styles.header}>
             <h1>♠ POKER BLIND TIMER ♣</h1>
             <button
@@ -323,25 +321,19 @@ function App() {
               <ChipBreakdownDisplay options={calculateAllPaymentOptions(bigBlind)} />
             </div>
           </section>
-        </div>
-      </div>
 
-      {/* Right Panel - Spotify */}
-      <div className={styles.rightPanel}>
-        <div className={styles.spotifyContainer}>
-          <iframe
-            src="https://open.spotify.com/embed/playlist/2GfUZqd0vjXI06vYsWLRXe?utm_source=generator&theme=0"
-            width="100%"
-            height="100%"
-            frameBorder="0"
-            allowFullScreen=""
-            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-            loading="lazy"
-            title="Spotify Playlist"
-          />
+          <footer className={styles.playlistFooter}>
+            <a
+              href="https://open.spotify.com/playlist/2GfUZqd0vjXI06vYsWLRXe"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.playlistLink}
+            >
+              ♫ OPEN POKER NIGHT PLAYLIST IN SPOTIFY →
+            </a>
+          </footer>
         </div>
       </div>
-    </div>
   )
 }
 
