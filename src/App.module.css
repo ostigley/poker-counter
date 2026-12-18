@@ -319,6 +319,52 @@
   text-shadow: 0 0 20px #ffff00;
 }
 
+.levelsSection {
+  border: 3px solid #00ff00;
+  padding: 20px;
+  background: #0d0d0d;
+  text-align: center;
+}
+
+.levelsSection h2 {
+  font-size: 24px;
+  margin-bottom: 15px;
+  text-shadow: 0 0 10px #00ff00;
+}
+
+.levelsTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 20px;
+}
+
+.levelsTable th {
+  color: #ffff00;
+  font-size: 16px;
+  padding: 6px 10px;
+  border-bottom: 2px solid #00ff00;
+}
+
+.levelsTable td {
+  padding: 6px 10px;
+  text-align: right;
+}
+
+.levelsTable th:first-child,
+.levelsTable td:first-child {
+  text-align: left;
+}
+
+.levelsTable th:not(:first-child) {
+  text-align: right;
+}
+
+.currentLevelRow {
+  background: #ffff00;
+  color: #000;
+  font-weight: bold;
+}
+
 /* Chip Legend Section */
 .legendSection {
   border: 3px solid #00ff00;
@@ -393,6 +439,10 @@
 @media (max-width: 480px) {
   .timerDisplay {
     font-size: 48px;
+  }
+
+  .levelsTable {
+    font-size: 16px;
   }
 
   .blindAmount {

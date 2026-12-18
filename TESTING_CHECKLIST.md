@@ -55,6 +55,8 @@ Step through every level with the NEXT button and check each amount:
 - [ ] Level 11: $20,000 / $40,000
 - [ ] NEXT button is disabled at Level 11
 - [ ] PREV button is disabled at Level 1
+- [ ] BLIND LEVELS table lists all 11 levels under the blind panels
+- [ ] The highlighted table row matches the current level after NEXT, PREV and a timer finish
 
 ---
 

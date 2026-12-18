@@ -306,6 +306,36 @@ function App() {
             </div>
           </section>
 
+          <section className={styles.levelsSection}>
+            <h2>BLIND LEVELS</h2>
+            <table className={styles.levelsTable}>
+              <thead>
+                <tr>
+                  <th>LEVEL</th>
+                  <th>SMALL</th>
+                  <th>BIG</th>
+                </tr>
+              </thead>
+              <tbody>
+                {BLIND_LEVELS.map((blinds, index) => {
+                  const level = index + 1
+                  const isCurrent = level === currentLevel
+                  return (
+                    <tr
+                      key={level}
+                      className={isCurrent ? styles.currentLevelRow : undefined}
+                      aria-current={isCurrent ? 'true' : undefined}
+                    >
+                      <td>{isCurrent ? '▶ ' : ''}{level}</td>
+                      <td>{formatDollars(blinds.smallBlind)}</td>
+                      <td>{formatDollars(blinds.bigBlind)}</td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+          </section>
+
           <footer className={styles.playlistFooter}>
             <a
               href="https://open.spotify.com/playlist/2GfUZqd0vjXI06vYsWLRXe"

@@ -78,6 +78,8 @@ useEffect(() => {
 
 Each blind panel shows the dollar amount, formatted by `formatDollars()` (for example `$1,000`). The chip colour breakdown was removed when the chip set changed to dollar denominations.
 
+A **BLIND LEVELS** table sits under the blind panels. The table lists every entry in `BLIND_LEVELS` and highlights the row for the current level.
+
 ### React StrictMode
 
 **REMOVED from production code.** StrictMode causes effects to run twice in development, which created duplicate intervals and caused blinds to quadruple instead of double. The timer logic requires a single interval instance.
