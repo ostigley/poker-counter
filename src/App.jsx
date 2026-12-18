@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import styles from './App.module.css'
+import { formatDollars } from './formatDollars.js'
 
 const BLIND_LEVELS = [
   { smallBlind: 50, bigBlind: 100 },
@@ -24,10 +25,6 @@ function clampLevel(level) {
 
 function blindsForLevel(level) {
   return BLIND_LEVELS[clampLevel(level) - 1]
-}
-
-function formatDollars(amount) {
-  return `$${amount.toLocaleString('en-US')}`
 }
 
 function App() {
