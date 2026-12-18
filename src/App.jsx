@@ -1,6 +1,10 @@
 import { useState, useEffect } from 'react'
 import styles from './App.module.css'
 
+function blindsForLevel(level) {
+  return { smallBlind: 2 ** (level - 1), bigBlind: 2 ** level }
+}
+
 function App() {
   // Timer state
   const [timeRemaining, setTimeRemaining] = useState(1500) // 25 minutes in seconds
@@ -9,8 +13,7 @@ function App() {
 
   // Blind state
   const [currentLevel, setCurrentLevel] = useState(1)
-  const [smallBlind, setSmallBlind] = useState(1) // 1 red chip
-  const [bigBlind, setBigBlind] = useState(2) // 2 red chips
+  const { smallBlind, bigBlind } = blindsForLevel(currentLevel)
 
   // Fullscreen state
   const [isFullscreen, setIsFullscreen] = useState(false)
@@ -52,8 +55,6 @@ function App() {
         if (prev === 1) {
           // Timer completed - execute completion logic directly here
           playBeep()
-          setSmallBlind(prevBlind => prevBlind * 2)
-          setBigBlind(prevBlind => prevBlind * 2)
           setCurrentLevel(prevLevel => prevLevel + 1)
           setIsRunning(false)
           return timerDuration * 60
@@ -86,8 +87,6 @@ function App() {
         setTimeRemaining(state.timeRemaining)
         setTimerDuration(state.timerDuration)
         setCurrentLevel(state.currentLevel)
-        setSmallBlind(state.smallBlind)
-        setBigBlind(state.bigBlind)
       } catch (error) {
         console.warn('Error loading saved state:', error)
       }
@@ -103,8 +102,6 @@ function App() {
     setTimeRemaining(timerDuration * 60)
     setIsRunning(false)
     setCurrentLevel(1)
-    setSmallBlind(1)
-    setBigBlind(2)
     localStorage.removeItem('pokerTimerState')
   }
 
@@ -118,15 +115,11 @@ function App() {
 
   // Manual blind adjustment functions
   function handleBlindsUp() {
-    setSmallBlind(prev => prev * 2)
-    setBigBlind(prev => prev * 2)
     setCurrentLevel(prev => prev + 1)
   }
 
   function handleBlindsDown() {
     if (currentLevel > 1) {
-      setSmallBlind(prev => prev / 2)
-      setBigBlind(prev => prev / 2)
       setCurrentLevel(prev => prev - 1)
     }
   }
