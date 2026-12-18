@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-Single-page React application for tracking poker blinds during home games. Features a configurable countdown timer that automatically doubles blinds at each level, with visual chip payment breakdowns.
+Single-page React application for tracking poker blinds during home games. Features a configurable countdown timer that automatically moves blinds up a fixed dollar table at each level.
 
 **Repository:** https://github.com/ostigley/poker-counter
 
@@ -21,25 +21,29 @@ Single-page React application for tracking poker blinds during home games. Featu
 
 **No External Dependencies:** Zero runtime dependencies beyond React and ReactDOM. All features (audio, storage, styling) use browser-native APIs.
 
-## Chip Value System
+## Blind Structure
 
-Five chip colors with **binary progression** (each tier = 2× previous):
+The chip set has six denominations: $50, $100, $500, $1,000, $5,000, $10,000.
 
-```javascript
-const chipValues = {
-  red: 1,     // Base unit
-  green: 2,   // 2 reds = 1 green
-  black: 4,   // 2 greens = 1 black
-  blue: 8,    // 2 blacks = 1 blue
-  white: 16   // 2 blues = 1 white
-}
+Blinds follow the `BLIND_LEVELS` table in `App.jsx`. The level number is the only stored blind state. Small and big blind are derived from the level with `blindsForLevel()`.
+
+```
+Level  1:     50 / 100
+Level  2:    100 / 200
+Level  3:    200 / 400
+Level  4:    300 / 600
+Level  5:    500 / 1,000
+Level  6:  1,000 / 2,000
+Level  7:  2,000 / 4,000
+Level  8:  3,000 / 6,000
+Level  9:  5,000 / 10,000
+Level 10: 10,000 / 20,000
+Level 11: 20,000 / 40,000
 ```
 
-**Initial Blinds:**
-- Small blind: 1 red
-- Big blind: 2 reds
+The level stops at 11. `clampLevel()` keeps the level inside the table, including a level restored from localStorage.
 
-**Progression:** Blinds double every level (1→2→4→8→16→32→64...)
+**Why not doubling:** the denominations are not powers of two. Doubling from $50/$100 gives $800, $1,600 and $3,200, which no single chip matches.
 
 ## Key Implementation Details
 
@@ -56,9 +60,7 @@ useEffect(() => {
       if (prev === 1) {
         // Completion logic here - inline to avoid stale closures
         playBeep()
-        setSmallBlind(prevBlind => prevBlind * 2)
-        setBigBlind(prevBlind => prevBlind * 2)
-        setCurrentLevel(prevLevel => prevLevel + 1)
+        setCurrentLevel(prevLevel => clampLevel(prevLevel + 1))
         setIsRunning(false)
         return timerDuration * 60
       }
@@ -72,15 +74,9 @@ useEffect(() => {
 
 **Important:** Do NOT extract completion logic to separate function - causes stale closure bugs.
 
-### Payment Options Display
+### Blind Display
 
-Uses `calculateAllPaymentOptions()` which shows **all valid single-chip-type payment methods**, not just the minimum chips needed:
-
-- For blind amount = 8 reds → Shows: "8 red OR 4 green OR 2 black OR 1 blue"
-- Only includes options where `blindAmount % chipValue === 0`
-- Displays vertically with yellow "OR" dividers between options
-
-This replaced an initial greedy algorithm approach that only showed minimum chips.
+Each blind panel shows the dollar amount, formatted by `formatDollars()` (for example `$1,000`). The chip colour breakdown was removed when the chip set changed to dollar denominations.
 
 ### React StrictMode
 
@@ -94,9 +90,7 @@ All game state persists to localStorage on every update:
 {
   timeRemaining: number,
   timerDuration: number,
-  currentLevel: number,
-  smallBlind: number,
-  bigBlind: number
+  currentLevel: number
 }
 ```
 
@@ -139,11 +133,11 @@ Manual testing only. Follow `TESTING_CHECKLIST.md` for comprehensive scenarios.
 
 **Key test cases:**
 - Timer accuracy over 10+ minutes
-- Blind doubling at level transitions
+- Blind table steps at level transitions
 - localStorage persistence across page refreshes
 - Audio alert on timer completion (may not work until user interaction due to browser policies)
 - Manual blind adjustment controls
-- Payment option calculations at various blind levels
+- Dollar amounts at every level, and the stop at level 11
 
 ### Deployment
 
@@ -191,18 +185,6 @@ User prefers to manage commits manually. When changes are complete:
 - Yellow accents for level display and dividers
 - Border effects with box-shadow glows
 
-### Chip Colors
-
-```css
-.red { background: linear-gradient(135deg, #ff4444, #cc0000); }
-.green { background: linear-gradient(135deg, #22aa22, #006600); } /* Darker shade */
-.black { background: linear-gradient(135deg, #555555, #222222); }
-.blue { background: linear-gradient(135deg, #4444ff, #0000cc); }
-.white { background: linear-gradient(135deg, #ffffff, #cccccc); }
-```
-
-Green was intentionally darkened from initial bright green for better visibility.
-
 ### Responsive Design
 
 - Desktop: Side-by-side blind displays
@@ -232,11 +214,9 @@ Modify `playBeep()` function in `App.jsx`:
 - `oscillator.type` - Change waveform ('sine', 'square', 'sawtooth', 'triangle')
 - Duration in `oscillator.stop()` call
 
-### Add More Chip Colors
+### Change the Blind Structure
 
-1. Add to `chipValues` object
-2. Add CSS class in `App.module.css`
-3. Update `calculateAllPaymentOptions()` chipOrder array
+Edit the `BLIND_LEVELS` array in `App.jsx`. The final level and the button limits follow the array length.
 
 ## Critical Bugs Fixed
 
