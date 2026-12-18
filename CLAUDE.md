@@ -45,6 +45,17 @@ The level stops at 11. `clampLevel()` keeps the level inside the table, includin
 
 **Why not doubling:** the denominations are not powers of two. Doubling from $50/$100 gives $800, $1,600 and $3,200, which no single chip matches.
 
+## Starting Stacks Page
+
+A second page at `/poker-counter/stacks/` shows the starting stack for each player. The page is a separate Vite entry, not a client-side route, so GitHub Pages serves the page with no router.
+
+- `stacks/index.html` - page entry
+- `src/stacksEntry.jsx` - React entry
+- `src/Stacks.jsx` - page component, with the `STARTING_STACK` array
+- `vite.config.js` - lists both pages under `build.rollupOptions.input`
+
+The stack is $30,000 in 40 chips: 10 × $50, 10 × $100, 7 × $500, 10 × $1,000, 3 × $5,000. The $10,000 chips stay out of play at the start.
+
 ## Key Implementation Details
 
 ### Timer Logic

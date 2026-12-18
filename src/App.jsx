@@ -335,6 +335,12 @@ function App() {
 
           <footer className={styles.playlistFooter}>
             <a
+              href={`${import.meta.env.BASE_URL}stacks/`}
+              className={styles.playlistLink}
+            >
+              ♦ STARTING STACKS →
+            </a>
+            <a
               href="https://open.spotify.com/playlist/2GfUZqd0vjXI06vYsWLRXe"
               target="_blank"
               rel="noopener noreferrer"
