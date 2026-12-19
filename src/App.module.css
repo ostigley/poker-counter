@@ -9,6 +9,10 @@
   margin-top: 40px;
   padding: 20px;
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
 }
 
 .playlistLink {
@@ -311,41 +315,58 @@
   text-shadow: 0 0 10px #00ff00;
 }
 
-.breakdown {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  margin-top: 15px;
-}
-
-.paymentOption {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-}
-
-.orDivider {
+.blindAmount {
+  font-size: 44px;
+  font-weight: bold;
+  line-height: 1;
   color: #ffff00;
-  font-weight: bold;
-  font-size: 18px;
-  text-shadow: 0 0 5px #ffff00;
-  padding: 5px 0;
+  text-shadow: 0 0 20px #ffff00;
 }
 
-.chipCount {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.levelsSection {
+  border: 3px solid #00ff00;
+  padding: 20px;
+  background: #0d0d0d;
+  text-align: center;
+}
+
+.levelsSection h2 {
+  font-size: 24px;
+  margin-bottom: 15px;
+  text-shadow: 0 0 10px #00ff00;
+}
+
+.levelsTable {
+  width: 100%;
+  border-collapse: collapse;
   font-size: 20px;
-  font-weight: bold;
 }
 
-.noChips {
-  color: #666;
-  font-style: italic;
+.levelsTable th {
+  color: #ffff00;
+  font-size: 16px;
+  padding: 6px 10px;
+  border-bottom: 2px solid #00ff00;
+}
+
+.levelsTable td {
+  padding: 6px 10px;
+  text-align: right;
+}
+
+.levelsTable th:first-child,
+.levelsTable td:first-child {
+  text-align: left;
+}
+
+.levelsTable th:not(:first-child) {
+  text-align: right;
+}
+
+.currentLevelRow {
+  background: #ffff00;
+  color: #000;
+  font-weight: bold;
 }
 
 /* Chip Legend Section */
@@ -374,54 +395,6 @@
   align-items: center;
   gap: 8px;
   font-size: 18px;
-}
-
-/* Chip Circles */
-.chipCircle {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 3px solid #333;
-  display: inline-block;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
-  position: relative;
-}
-
-.chipCircle::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 20px;
-  height: 20px;
-  border: 2px dashed rgba(255, 255, 255, 0.3);
-  border-radius: 50%;
-}
-
-.red {
-  background: linear-gradient(135deg, #ff4444 0%, #cc0000 100%);
-  border-color: #800000;
-}
-
-.green {
-  background: linear-gradient(135deg, #22aa22 0%, #006600 100%);
-  border-color: #003300;
-}
-
-.black {
-  background: linear-gradient(135deg, #555555 0%, #222222 100%);
-  border-color: #000000;
-}
-
-.blue {
-  background: linear-gradient(135deg, #4444ff 0%, #0000cc 100%);
-  border-color: #000066;
-}
-
-.white {
-  background: linear-gradient(135deg, #ffffff 0%, #cccccc 100%);
-  border-color: #999999;
 }
 
 /* Responsive Design */
@@ -470,6 +443,14 @@
 @media (max-width: 480px) {
   .timerDisplay {
     font-size: 48px;
+  }
+
+  .levelsTable {
+    font-size: 16px;
+  }
+
+  .blindAmount {
+    font-size: 40px;
   }
 
   .blindControls {

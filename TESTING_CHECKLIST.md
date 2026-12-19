@@ -26,43 +26,37 @@ Visit: http://localhost:5173/
 
 ## Test 3: Blind Level Progression
 - [ ] Set timer to 1 minute for quick testing
-- [ ] Initial state: Level 1, Small=1, Big=2
+- [ ] Initial state: Level 1, Small=$50, Big=$100
 - [ ] Let timer run to completion (0:00)
 - [ ] Verify audio beep plays
-- [ ] Verify blinds double: Level 2, Small=2, Big=4
+- [ ] Verify blinds move to Level 2: Small=$100, Big=$200
 - [ ] Verify timer resets to 1:00 but does NOT auto-start
 - [ ] Manually start timer again
 - [ ] Let it complete again
-- [ ] Verify: Level 3, Small=4, Big=8
-- [ ] Repeat for Level 4: Small=8, Big=16
+- [ ] Verify: Level 3, Small=$200, Big=$400
+- [ ] Repeat for Level 4: Small=$300, Big=$600
 
 ---
 
-## Test 4: Chip Breakdown Accuracy
+## Test 4: Dollar Blind Table
 
-### Level 1 (Small=1, Big=2)
-- [ ] Small blind shows: Red × 1
-- [ ] Big blind shows: Green × 1 (or Red × 2)
+Step through every level with the NEXT button and check each amount:
 
-### Level 2 (Small=2, Big=4)
-- [ ] Small blind shows: Green × 1 (2 reds = 1 green)
-- [ ] Big blind shows: Black × 1 (4 reds = 1 black)
-
-### Level 3 (Small=4, Big=8)
-- [ ] Small blind shows: Black × 1
-- [ ] Big blind shows: Blue × 1
-
-### Level 4 (Small=8, Big=16)
-- [ ] Small blind shows: Blue × 1
-- [ ] Big blind shows: White × 1
-
-### Level 5 (Small=16, Big=32)
-- [ ] Small blind shows: White × 1
-- [ ] Big blind shows: White × 2
-
-### Level 6 (Small=32, Big=64)
-- [ ] Small blind shows: White × 2
-- [ ] Big blind shows: White × 4
+- [ ] Level 1: $50 / $100
+- [ ] Level 2: $100 / $200
+- [ ] Level 3: $200 / $400
+- [ ] Level 4: $300 / $600
+- [ ] Level 5: $500 / $1,000
+- [ ] Level 6: $1,000 / $2,000
+- [ ] Level 7: $2,000 / $4,000
+- [ ] Level 8: $3,000 / $6,000
+- [ ] Level 9: $5,000 / $10,000
+- [ ] Level 10: $10,000 / $20,000
+- [ ] Level 11: $20,000 / $40,000
+- [ ] NEXT button is disabled at Level 11
+- [ ] PREV button is disabled at Level 1
+- [ ] BLIND LEVELS table lists all 11 levels under the blind panels
+- [ ] The highlighted table row matches the current level after NEXT, PREV and a timer finish
 
 ---
 
@@ -114,12 +108,7 @@ Visit: http://localhost:5173/
 - [ ] Timer is large (96px font) and readable
 - [ ] Level display is yellow
 - [ ] Buttons are green with shadow effect
-- [ ] Chip circles are properly colored:
-  - Red: red gradient
-  - Green: green gradient
-  - Black: dark gradient
-  - Blue: blue gradient
-  - White: white gradient
+- [ ] Blind amounts are yellow, with a dollar sign and thousands separator
 
 ### Responsive Design
 - [ ] Open on desktop - everything fits nicely
@@ -141,9 +130,8 @@ Visit: http://localhost:5173/
 - [ ] Try to set duration to 200 - should cap at 120
 
 ### Blind Progression Edge Cases
-- [ ] Let game run to Level 10+ (Small=512, Big=1024)
-- [ ] Verify chip breakdown still calculates correctly
-- [ ] Example at Level 10: Small blind needs White × 32
+- [ ] Let the timer finish at Level 11 - level stays at 11, blinds stay $20,000 / $40,000
+- [ ] $20,000 and $40,000 fit inside the blind panels at desktop and mobile widths
 
 ### Reset Edge Cases
 - [ ] Reset mid-timer - everything goes back to start

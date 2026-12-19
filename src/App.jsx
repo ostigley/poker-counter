@@ -1,5 +1,31 @@
 import { useState, useEffect } from 'react'
 import styles from './App.module.css'
+import { formatDollars } from './formatDollars.js'
+
+const BLIND_LEVELS = [
+  { smallBlind: 50, bigBlind: 100 },
+  { smallBlind: 100, bigBlind: 200 },
+  { smallBlind: 200, bigBlind: 400 },
+  { smallBlind: 300, bigBlind: 600 },
+  { smallBlind: 500, bigBlind: 1000 },
+  { smallBlind: 1000, bigBlind: 2000 },
+  { smallBlind: 2000, bigBlind: 4000 },
+  { smallBlind: 3000, bigBlind: 6000 },
+  { smallBlind: 5000, bigBlind: 10000 },
+  { smallBlind: 10000, bigBlind: 20000 },
+  { smallBlind: 20000, bigBlind: 40000 }
+]
+
+const FINAL_LEVEL = BLIND_LEVELS.length
+
+function clampLevel(level) {
+  const wholeLevel = Math.floor(Number(level)) || 1
+  return Math.max(1, Math.min(FINAL_LEVEL, wholeLevel))
+}
+
+function blindsForLevel(level) {
+  return BLIND_LEVELS[clampLevel(level) - 1]
+}
 
 function App() {
   // Timer state
@@ -9,8 +35,7 @@ function App() {
 
   // Blind state
   const [currentLevel, setCurrentLevel] = useState(1)
-  const [smallBlind, setSmallBlind] = useState(1) // 1 red chip
-  const [bigBlind, setBigBlind] = useState(2) // 2 red chips
+  const { smallBlind, bigBlind } = blindsForLevel(currentLevel)
 
   // Fullscreen state
   const [isFullscreen, setIsFullscreen] = useState(false)
@@ -34,15 +59,6 @@ function App() {
     oscillator.stop(audioContext.currentTime + 0.5)
   }
 
-  // Chip values (relative to red chip = 1)
-  const chipValues = {
-    red: 1,
-    green: 2,
-    black: 4,
-    blue: 8,
-    white: 16
-  }
-
   // Timer tick effect
   useEffect(() => {
     if (!isRunning) return
@@ -52,9 +68,7 @@ function App() {
         if (prev === 1) {
           // Timer completed - execute completion logic directly here
           playBeep()
-          setSmallBlind(prevBlind => prevBlind * 2)
-          setBigBlind(prevBlind => prevBlind * 2)
-          setCurrentLevel(prevLevel => prevLevel + 1)
+          setCurrentLevel(prevLevel => clampLevel(prevLevel + 1))
           setIsRunning(false)
           return timerDuration * 60
         }
@@ -70,12 +84,10 @@ function App() {
     const state = {
       timeRemaining,
       timerDuration,
-      currentLevel,
-      smallBlind,
-      bigBlind
+      currentLevel
     }
     localStorage.setItem('pokerTimerState', JSON.stringify(state))
-  }, [timeRemaining, timerDuration, currentLevel, smallBlind, bigBlind])
+  }, [timeRemaining, timerDuration, currentLevel])
 
   // Load from localStorage on mount
   useEffect(() => {
@@ -85,9 +97,7 @@ function App() {
         const state = JSON.parse(saved)
         setTimeRemaining(state.timeRemaining)
         setTimerDuration(state.timerDuration)
-        setCurrentLevel(state.currentLevel)
-        setSmallBlind(state.smallBlind)
-        setBigBlind(state.bigBlind)
+        setCurrentLevel(clampLevel(state.currentLevel))
       } catch (error) {
         console.warn('Error loading saved state:', error)
       }
@@ -103,8 +113,6 @@ function App() {
     setTimeRemaining(timerDuration * 60)
     setIsRunning(false)
     setCurrentLevel(1)
-    setSmallBlind(1)
-    setBigBlind(2)
     localStorage.removeItem('pokerTimerState')
   }
 
@@ -118,15 +126,11 @@ function App() {
 
   // Manual blind adjustment functions
   function handleBlindsUp() {
-    setSmallBlind(prev => prev * 2)
-    setBigBlind(prev => prev * 2)
-    setCurrentLevel(prev => prev + 1)
+    setCurrentLevel(prev => clampLevel(prev + 1))
   }
 
   function handleBlindsDown() {
     if (currentLevel > 1) {
-      setSmallBlind(prev => prev / 2)
-      setBigBlind(prev => prev / 2)
       setCurrentLevel(prev => prev - 1)
     }
   }
@@ -187,30 +191,6 @@ function App() {
       document.removeEventListener('MSFullscreenChange', handleFullscreenChange)
     }
   }, [])
-
-  // Calculate all possible single-chip-type payment options
-  function calculateAllPaymentOptions(blindAmount) {
-    const options = []
-
-    // For each chip color, calculate how many of that single type are needed
-    const chipOrder = [
-      { color: 'red', value: chipValues.red },
-      { color: 'green', value: chipValues.green },
-      { color: 'black', value: chipValues.black },
-      { color: 'blue', value: chipValues.blue },
-      { color: 'white', value: chipValues.white }
-    ]
-
-    for (const { color, value } of chipOrder) {
-      // Only show this option if the blind amount is divisible by this chip value
-      if (blindAmount % value === 0) {
-        const count = blindAmount / value
-        options.push({ color, count })
-      }
-    }
-
-    return options
-  }
 
   // Time formatter
   function formatTime(seconds) {
@@ -297,32 +277,69 @@ function App() {
               <button
                 onClick={handleBlindsUp}
                 className={styles.blindBtn}
-                title="Double blinds (level up)"
+                disabled={currentLevel >= FINAL_LEVEL}
+                title="Next blind level"
               >
-                ▲ DOUBLE
+                ▲ NEXT
               </button>
               <button
                 onClick={handleBlindsDown}
                 className={styles.blindBtn}
                 disabled={currentLevel <= 1}
-                title="Halve blinds (level down)"
+                title="Previous blind level"
               >
-                ▼ HALVE
+                ▼ PREV
               </button>
             </div>
 
             <div className={styles.blindInfo}>
-              <h2>SMALL BLIND: {smallBlind}</h2>
-              <ChipBreakdownDisplay options={calculateAllPaymentOptions(smallBlind)} />
+              <h2>SMALL BLIND</h2>
+              <div className={styles.blindAmount}>{formatDollars(smallBlind)}</div>
             </div>
 
             <div className={styles.blindInfo}>
-              <h2>BIG BLIND: {bigBlind}</h2>
-              <ChipBreakdownDisplay options={calculateAllPaymentOptions(bigBlind)} />
+              <h2>BIG BLIND</h2>
+              <div className={styles.blindAmount}>{formatDollars(bigBlind)}</div>
             </div>
           </section>
 
+          <section className={styles.levelsSection}>
+            <h2>BLIND LEVELS</h2>
+            <table className={styles.levelsTable}>
+              <thead>
+                <tr>
+                  <th>LEVEL</th>
+                  <th>SMALL</th>
+                  <th>BIG</th>
+                </tr>
+              </thead>
+              <tbody>
+                {BLIND_LEVELS.map((blinds, index) => {
+                  const level = index + 1
+                  const isCurrent = level === currentLevel
+                  return (
+                    <tr
+                      key={level}
+                      className={isCurrent ? styles.currentLevelRow : undefined}
+                      aria-current={isCurrent ? 'true' : undefined}
+                    >
+                      <td>{isCurrent ? '▶ ' : ''}{level}</td>
+                      <td>{formatDollars(blinds.smallBlind)}</td>
+                      <td>{formatDollars(blinds.bigBlind)}</td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+          </section>
+
           <footer className={styles.playlistFooter}>
+            <a
+              href={`${import.meta.env.BASE_URL}stacks/`}
+              className={styles.playlistLink}
+            >
+              ♦ STARTING STACKS →
+            </a>
             <a
               href="https://open.spotify.com/playlist/2GfUZqd0vjXI06vYsWLRXe"
               target="_blank"
@@ -334,31 +351,6 @@ function App() {
           </footer>
         </div>
       </div>
-  )
-}
-
-// Helper component: Chip breakdown display with all payment options
-function ChipBreakdownDisplay({ options }) {
-  if (options.length === 0) {
-    return (
-      <div className={styles.breakdown}>
-        <span className={styles.noChips}>No chips needed</span>
-      </div>
-    )
-  }
-
-  return (
-    <div className={styles.breakdown}>
-      {options.map((option, index) => (
-        <div key={option.color} className={styles.paymentOption}>
-          {index > 0 && <div className={styles.orDivider}>OR</div>}
-          <div className={styles.chipCount}>
-            <div className={`${styles.chipCircle} ${styles[option.color]}`} />
-            <span>× {option.count}</span>
-          </div>
-        </div>
-      ))}
-    </div>
   )
 }
 
