@@ -1,4 +1,4 @@
-const CLIENT_ID = ''
+const CLIENT_ID = '2438631fecf14e8dab9e482176d2c332'
 const SCOPE = 'user-read-currently-playing'
 const AUTHORIZE_URL = 'https://accounts.spotify.com/authorize'
 const TOKEN_URL = 'https://accounts.spotify.com/api/token'
