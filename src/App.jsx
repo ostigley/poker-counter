@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import styles from './App.module.css'
 import { formatDollars } from './formatDollars.js'
+import NowPlaying from './NowPlaying.jsx'
 
 const BLIND_LEVELS = [
   { smallBlind: 50, bigBlind: 100 },
@@ -332,6 +333,8 @@ function App() {
               </tbody>
             </table>
           </section>
+
+          <NowPlaying />
 
           <footer className={styles.playlistFooter}>
             <a
