@@ -60,6 +60,24 @@ Step through every level with the NEXT button and check each amount:
 
 ---
 
+## Test 4b: Spotify Now Playing
+
+Needs `CLIENT_ID` set in `src/spotifyAuth.js`. Open the local site at `http://127.0.0.1:5173/poker-counter/`, not `localhost`.
+
+- [ ] Logged out: panel shows CONNECT SPOTIFY
+- [ ] CONNECT SPOTIFY goes to the Spotify login, then returns to the timer page
+- [ ] The page address has no `code` value left after the return
+- [ ] Song playing: panel shows the QR code, the Spotify logo, the track name and the artists
+- [ ] Scanning the QR code with a phone opens the same song in Spotify
+- [ ] Skipping to a new song updates the panel within about 10 seconds
+- [ ] Paused: heading reads PAUSED
+- [ ] Nothing playing: panel reads "Nothing is playing on Spotify."
+- [ ] Refreshing the page keeps the login
+- [ ] DISCONNECT SPOTIFY returns the panel to CONNECT SPOTIFY
+- [ ] The blind timer keeps counting correctly while the panel updates
+
+---
+
 ## Test 5: localStorage Persistence
 
 ### Scenario A: Mid-Timer Reload

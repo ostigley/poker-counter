@@ -5,6 +5,58 @@
   justify-content: center;
 }
 
+.splitContainer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+  background: #1a1a1a;
+}
+
+.pokerPanel {
+  border-right: 3px solid #00ff00;
+  box-shadow: 3px 0 20px rgba(0, 255, 0, 0.3);
+}
+
+.spotifyPanel {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  padding: 20px;
+  background: #0a0a0a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  font-family: 'Courier New', monospace;
+  color: #00ff00;
+}
+
+.spotifyPanel .nowPlayingSection {
+  width: 100%;
+  max-width: 460px;
+  margin-top: 0;
+}
+
+@media (max-width: 1000px) {
+  .splitContainer {
+    grid-template-columns: 1fr;
+  }
+
+  .pokerPanel {
+    border-right: none;
+    border-bottom: 3px solid #00ff00;
+    box-shadow: 0 3px 20px rgba(0, 255, 0, 0.3);
+  }
+
+  .spotifyPanel {
+    position: static;
+    height: auto;
+    padding: 40px 20px;
+  }
+}
+
 .playlistFooter {
   margin-top: 40px;
   padding: 20px;
@@ -367,6 +419,80 @@
   background: #ffff00;
   color: #000;
   font-weight: bold;
+}
+
+.nowPlayingSection {
+  border: 3px solid #00ff00;
+  padding: 20px;
+  margin-top: 40px;
+  background: #0d0d0d;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.nowPlayingSection h2 {
+  font-size: 24px;
+  text-shadow: 0 0 10px #00ff00;
+}
+
+.nowPlayingMessage {
+  font-size: 16px;
+}
+
+.nowPlayingTrack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.nowPlayingTrackName {
+  font-size: 28px;
+  font-weight: bold;
+  color: #ffff00;
+  text-shadow: 0 0 10px #ffff00;
+}
+
+.nowPlayingArtists {
+  font-size: 18px;
+}
+
+.nowPlayingQr {
+  background: #ffffff;
+  line-height: 0;
+  border: 3px solid #00ff00;
+  box-shadow: 0 0 20px rgba(0, 255, 0, 0.4);
+}
+
+.nowPlayingHint {
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+.spotifyLogo {
+  width: 32px;
+  height: 32px;
+  fill: #1ed760;
+}
+
+.nowPlayingLinkBtn {
+  background: none;
+  border: none;
+  color: #00ff00;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-decoration: underline;
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.nowPlayingLinkBtn:hover {
+  opacity: 1;
+  color: #ffff00;
 }
 
 /* Chip Legend Section */
