@@ -19,7 +19,7 @@ Single-page React application for tracking poker blinds during home games. Featu
 
 **Single-Component Design:** Intentionally minimal architecture with all logic in `App.jsx` (~250 lines). This was a deliberate choice over a modular approach for simplicity and ease of maintenance for a small application.
 
-**No External Dependencies:** Zero runtime dependencies beyond React and ReactDOM. All features (audio, storage, styling) use browser-native APIs.
+**Few External Dependencies:** The only runtime dependency beyond React and ReactDOM is `qrcode.react`, which draws the Spotify QR code. Audio, storage and styling use browser-native APIs.
 
 ## Blind Structure
 
@@ -55,6 +55,36 @@ A second page at `/poker-counter/stacks/` shows the starting stack for each play
 - `vite.config.js` - lists both pages under `build.rollupOptions.input`
 
 The stack is $30,000 in 40 chips: 10 × $50, 10 × $100, 7 × $500, 10 × $1,000, 3 × $5,000. The $10,000 chips stay out of play at the start.
+
+## Spotify Now Playing Panel
+
+A panel under the blind levels table shows the track playing on the host's Spotify account, with a QR code that opens the track.
+
+- `src/spotifyAuth.js` - login with Authorization Code with PKCE, token storage in localStorage, token refresh
+- `src/useNowPlaying.js` - polls `GET /v1/me/player/currently-playing` every 10 seconds
+- `src/NowPlaying.jsx` - the panel, the QR code and the Spotify logo
+
+**Setup:** set `CLIENT_ID` in `src/spotifyAuth.js` to the Client ID of a Spotify developer app. The panel is hidden while `CLIENT_ID` is empty. The Client ID is public. The app uses no client secret.
+
+**Redirect URIs registered on the Spotify app:**
+
+```
+https://ostigley.github.io/poker-counter/
+http://127.0.0.1:5173/poker-counter/
+```
+
+Spotify rejects `localhost`, so the dev server binds to `127.0.0.1` (see `vite.config.js`).
+
+**Rules from Spotify's builder guidelines that the code follows:**
+
+- Only the `user-read-currently-playing` scope is requested
+- A 403 stops the polling and shows the likely causes
+- A 429 with reason `QUOTA_EXCEEDED` stops the polling; other 429s wait for `Retry-After` and give up after 3 tries
+- A rejected token refresh clears the tokens and shows CONNECT SPOTIFY again
+- Track data is held in memory only; localStorage holds the login tokens and nothing else
+- Use only endpoints in the Personal app spec: https://developer.spotify.com/reference/web-api/open-api-schema-personal.yaml
+
+The login shows the track of whichever account logged in. Only the app owner and up to 5 listed users can use a Personal app.
 
 ## Key Implementation Details
 
@@ -138,7 +168,7 @@ npm install
 npm run dev
 ```
 
-Visit: http://localhost:5173/
+Visit: http://127.0.0.1:5173/poker-counter/
 
 ### Testing
 
