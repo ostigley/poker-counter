@@ -58,7 +58,7 @@ The stack is $30,000 in 40 chips: 10 × $50, 10 × $100, 7 × $500, 10 × $1,000
 
 ## Spotify Now Playing Panel
 
-A panel under the blind levels table shows the track playing on the host's Spotify account, with a QR code that opens the track.
+The timer page has two panels. The left panel holds the poker timer, the blinds and the blind levels table. The right panel shows the track playing on the host's Spotify account, with a QR code that opens the track, and the playlist link. The right panel stays in view while the left panel scrolls. Below 1000px wide, the panels stack with the poker panel first.
 
 - `src/spotifyAuth.js` - login with Authorization Code with PKCE, token storage in localStorage, token refresh
 - `src/useNowPlaying.js` - polls `GET /v1/me/player/currently-playing` every 10 seconds
@@ -230,6 +230,8 @@ User prefers to manage commits manually. When changes are complete:
 
 ### Responsive Design
 
+- Wide (1000px and up): Poker panel on the left, Spotify panel on the right
+- Below 1000px: Panels stacked, poker panel first
 - Desktop: Side-by-side blind displays
 - Tablet (<768px): Stacked blind displays
 - Mobile (<480px): Full-width buttons, reduced font sizes

@@ -208,7 +208,8 @@ function App() {
   }
 
   return (
-    <div className={styles.container}>
+    <div className={styles.splitContainer}>
+      <div className={styles.pokerPanel}>
       <div className={styles.app}>
           <header className={styles.header}>
             <h1>♠ POKER BLIND TIMER ♣</h1>
@@ -334,8 +335,6 @@ function App() {
             </table>
           </section>
 
-          <NowPlaying />
-
           <footer className={styles.playlistFooter}>
             <a
               href={`${import.meta.env.BASE_URL}stacks/`}
@@ -343,17 +342,22 @@ function App() {
             >
               ♦ STARTING STACKS →
             </a>
-            <a
-              href="https://open.spotify.com/playlist/2GfUZqd0vjXI06vYsWLRXe"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.playlistLink}
-            >
-              ♫ OPEN POKER NIGHT PLAYLIST IN SPOTIFY →
-            </a>
           </footer>
         </div>
       </div>
+
+      <aside className={styles.spotifyPanel}>
+        <NowPlaying />
+        <a
+          href="https://open.spotify.com/playlist/2GfUZqd0vjXI06vYsWLRXe"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.playlistLink}
+        >
+          ♫ OPEN POKER NIGHT PLAYLIST IN SPOTIFY →
+        </a>
+      </aside>
+    </div>
   )
 }
 
