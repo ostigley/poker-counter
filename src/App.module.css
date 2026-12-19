@@ -408,6 +408,24 @@
   font-size: 18px;
 }
 
+.nowPlayingQr {
+  background: #ffffff;
+  line-height: 0;
+  border: 3px solid #00ff00;
+  box-shadow: 0 0 20px rgba(0, 255, 0, 0.4);
+}
+
+.nowPlayingHint {
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+.spotifyLogo {
+  width: 32px;
+  height: 32px;
+  fill: #1ed760;
+}
+
 .nowPlayingLinkBtn {
   background: none;
   border: none;
